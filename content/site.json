@@ -1095,7 +1095,10 @@
                 "BEWI",
                 "selen",
                 "EV",
-                "liczba świetlna"
+                "liczba świetlna",
+                "magazynek",
+                "wymienny magazynek",
+                "patrona"
               ],
               "related": [
                 {
