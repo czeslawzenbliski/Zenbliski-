@@ -1139,23 +1139,35 @@
             {
               "slug": "canon-canonet-ql17",
               "title": "Canon Canonet QL17",
+              "lead": "Canon, Japonia, 1965",
               "keywords": [
                 "Canonet",
                 "QL 17",
                 "Quick Loading",
                 "Canon Lens SE 45 mm 1:1,7",
-                "dalmierz"
+                "dalmierz",
+                "Copal SV",
+                "CdS",
+                "preselekcja czasu",
+                "QL19",
+                "QL25"
               ]
             },
             {
               "slug": "canon-canonet-ql25",
               "title": "Canon Canonet QL25",
+              "lead": "Canon, Japonia, 1965",
               "keywords": [
                 "Canonet",
                 "QL 25",
                 "Quick Loading",
                 "Canon Lens SE 45 mm 1:2,5",
-                "dalmierz"
+                "dalmierz",
+                "Copal SLV",
+                "CdS",
+                "preselekcja czasu",
+                "QL17",
+                "QL19"
               ]
             },
             {
