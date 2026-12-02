@@ -1268,7 +1268,23 @@
             },
             {
               "slug": "fed-atlas",
-              "title": "FED-Atlas"
+              "title": "FED-Atlas",
+              "lead": "FED, Charków, 1966–1971",
+              "keywords": [
+                "FED Atlas",
+                "FED-11",
+                "FED 11",
+                "ФЭД-Атлас",
+                "ФЭД Атлас",
+                "FED-10",
+                "Industar-61",
+                "И-61",
+                "2,8/52",
+                "migawka centralna",
+                "selen",
+                "ZSRR",
+                "Charków"
+              ]
             },
             {
               "slug": "goerz-taro-tenax",
