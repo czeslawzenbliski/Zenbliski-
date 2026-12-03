@@ -1689,7 +1689,16 @@
             },
             {
               "slug": "nikon-fg-20",
-              "title": "Nikon FG-20"
+              "title": "Nikon FG-20",
+              "lead": "Nippon Kogaku, Japonia, 1984",
+              "keywords": [
+                "FG20",
+                "FG 20",
+                "preselekcja przysłony",
+                "M90",
+                "JCII",
+                "Passed"
+              ]
             },
             {
               "slug": "nikon-fm2",
