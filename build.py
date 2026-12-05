@@ -138,12 +138,16 @@ class Node:
 
     def has_content(self) -> bool:
         """Czy jest tu cokolwiek do obejrzenia: zdjęcia, tekst, galeria na hasło albo pełne podstrony."""
+        if self.kind == "timeline":
+            return True
         return bool(self.photos or self.body or self.locked or any(c.has_content() for c in self.children))
 
     def count_label(self) -> str:
         # "meta" w site.json zastępuje wyliczony podpis pod tytułem ("" = bez podpisu).
         if "meta" in self.data:
             return self.data["meta"]
+        if self.kind == "timeline":
+            return self.data.get("_meta", "")
         # Dział z samymi pustymi podstronami (np. świeżo założony) nie udaje, że ma „2 wpisy”.
         if self.children and not self.has_content():
             return "w przygotowaniu"
@@ -602,6 +606,111 @@ def render_home(site: dict, sections: list[Node], index_url: str) -> str:
     )
 
 
+# ------------------------------------------------------------------ oś czasu
+
+def year_of(text: str) -> tuple[int, str] | None:
+    """Rok z podtytułu ("lead") aparatu albo z tytułu prospektu: pierwszy rok w tekście
+    (1966–1971 → 1966), a gdy go nie ma – dekada słownie ("lata 50.", "koniec lat 60.")."""
+    m = re.search(r"(1[89]\d\d|20\d\d)", text)
+    if m:
+        return int(m.group(1)), m.group(1)
+    m = re.search(r"(koniec|początek|połowa)?\s*lat[a]?\s*(\d)0\.", text)
+    if m:
+        dec = 1900 + int(m.group(2)) * 10
+        word = m.group(1)
+        year = dec + {"koniec": 8, "początek": 2, "połowa": 5}.get(word, 5)
+        return year, (f"{word} lat {m.group(2)}0." if word else f"lata {m.group(2)}0.")
+    return None
+
+
+def timeline_node(sections: list[Node]) -> "Node | None":
+    return next((n for n in walk(sections) if n.kind == "timeline"), None)
+
+
+def timeline_cameras(sections: list[Node], tl: Node) -> list[tuple[int, str, Node]]:
+    """Aparaty na osi czasu: strony bez podstron w działach z "timeline.cameras", z rokiem w podtytule."""
+    out = []
+    for root in tl.data["timeline"].get("cameras", []):
+        base = find_node(sections, root)
+        for n in (walk(base.children) if base else []):
+            if n.children:
+                continue
+            found = year_of(n.lead)
+            if found:
+                out.append((found[0], found[1], n))
+    return sorted(out, key=lambda c: (c[0], c[2].title))
+
+
+def timeline_ads(sections: list[Node], tl: Node) -> list[tuple[int, Node]]:
+    """Reklamy i prospekty z rokiem w tytule (np. „Praktica L, 1971 r., polski”)."""
+    out = []
+    for root in tl.data["timeline"].get("ads", []):
+        base = find_node(sections, root)
+        for n in (walk(base.children) if base else []):
+            if n.children or not n.has_content():
+                continue
+            m = re.search(r"(1[89]\d\d|20\d\d)", n.title)
+            if m:
+                out.append((int(m.group(1)), n))
+    return sorted(out, key=lambda a: (a[0], a[1].title))
+
+
+def timeline_link(sections: list[Node], node: Node, prefix: str) -> str:
+    """Pod podtytułem aparatu: odnośnik do jego dekady na osi czasu."""
+    tl = timeline_node(sections)
+    if not tl or node.children or not node.lead:
+        return ""
+    roots = tl.data["timeline"].get("cameras", [])
+    if not any(node.path.startswith(r + "/") for r in roots):
+        return ""
+    found = year_of(node.lead)
+    if not found:
+        return ""
+    dec = found[0] // 10 * 10
+    return (f'<p class="page__timeline"><a href="{prefix}{tl.path}/#d{dec}">'
+            'Zobacz na osi czasu kolekcji</a></p>')
+
+
+def timeline_block(sections: list[Node], tl: Node, prefix: str) -> str:
+    """Oś czasu: dekady, w każdej aparaty według roku, pod nimi reklamy i prospekty z tych lat
+    (pierwsze sześć widać, resztę rozwija „pokaż pozostałe” – działa bez skryptu)."""
+    cams, ads = timeline_cameras(sections, tl), timeline_ads(sections, tl)
+
+    def short(title: str) -> str:
+        # Na osi rok stoi nad miniaturą, więc z tytułu prospektu znika rok i język.
+        return re.sub(r",?\s*(ok\.\s*)?(1[89]\d\d|20\d\d)( r\.)?,?.*$", "", title).strip(" ,–-") or title
+
+    def item(label: str, n: Node, ad: bool = False) -> str:
+        f = frame(n, prefix, heading="h4" if ad else "h3")
+        if ad:
+            f = re.sub(r'(<h4 class="frame__title">).*?(</h4>)',
+                       lambda m: m.group(1) + title_html(short(n.title)) + m.group(2), f, flags=re.S)
+        return f.replace('<a class="frame', f'<a data-year="{escape(label, quote=True)}" class="tl__item frame', 1)
+
+    decades = sorted({y // 10 * 10 for y, _, _ in cams} | {y // 10 * 10 for y, _ in ads})
+    out = ['<nav class="tl__jump" aria-label="Dekady">'
+           + "".join(f'<a href="#d{d}">{d}</a>' for d in decades) + "</nav>",
+           '<div class="tl">']
+    for d in decades:
+        cs = [c for c in cams if c[0] // 10 * 10 == d]
+        ad = [a for a in ads if a[0] // 10 * 10 == d]
+        out.append(f'<section class="tl__decade" id="d{d}" aria-label="Lata {d}">\n<h2 class="tl__label">{d}</h2>')
+        if cs:
+            out.append('<div class="tl__row">\n' + "\n".join(item(lbl, n) for _, lbl, n in cs) + "\n</div>")
+        if ad:
+            first, rest = ad[:6], ad[6:]
+            out.append(f'<h3 class="tl__sub">Reklamy i prospekty z tych lat ({len(ad)})</h3>')
+            out.append('<div class="tl__row tl__row--ads">\n'
+                       + "\n".join(item(str(y), n, True) for y, n in first) + "\n</div>")
+            if rest:
+                out.append(f'<details class="tl__more"><summary>pokaż pozostałe ({len(rest)})</summary>\n'
+                           '<div class="tl__row tl__row--ads">\n'
+                           + "\n".join(item(str(y), n, True) for y, n in rest) + "\n</div>\n</details>")
+        out.append("</section>")
+    out.append("</div>")
+    return "\n".join(out)
+
+
 def related_block(sections: list[Node], node: Node, prefix: str) -> str:
     """Karta aparatu: "related" w site.json – grupy odnośników do innych galerii
     (zdjęcia wykonane aparatem, prospekty, książki), pokazane jako małe kadry."""
@@ -625,6 +734,7 @@ def render_node(site: dict, sections: list[Node], node: Node, index_url: str = "
     parts.append(f'<h1 class="page__title">{title_html(node.title)}</h1>')
     if node.lead:
         parts.append(f'<p class="page__lead">{escape(node.lead)}</p>')
+        parts.append(timeline_link(sections, node, prefix))
     if node.plate:
         rows = "".join(f"<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>" for k, v in node.plate)
         parts.append(f'<dl class="plate">{rows}</dl>')
@@ -652,12 +762,14 @@ def render_node(site: dict, sections: list[Node], node: Node, index_url: str = "
         if node.data.get("filter") and not node.children:
             parts.append(shelf_filter(node.data["filter"], photos=True))
         parts.append(photo_grid(node, prefix))
+    if node.kind == "timeline":
+        parts.append(timeline_block(sections, node, prefix))
     if node.data.get("related"):
         parts.append(related_block(sections, node, prefix))
     if node.locked:
         mode = "section" if node.is_section else ("child" if node.data.get("vault_child") else "gallery")
         parts.append(vault_form(node, prefix, mode))
-    if not (body or node.children or photos or node.locked):
+    if not (body or node.children or photos or node.locked or node.kind == "timeline"):
         default = ("Zdjęcia do tej galerii są w przygotowaniu."
                    if node.kind == "gallery" else "Ta strona jest w przygotowaniu.")
         parts.append(empty_state(node.data.get("empty", default)))
@@ -817,6 +929,9 @@ def main() -> None:
     site = json.loads((CONTENT / "site.json").read_text(encoding="utf-8"))
     SITE.update(site)
     sections = [Node(s) for s in site["sections"]]
+    tl = timeline_node(sections)
+    if tl:
+        tl.data["_meta"] = plural(len(timeline_cameras(sections, tl)), "aparat", "aparaty", "aparatów")
 
     # Usuń poprzednio wygenerowane strony, zostaw zasoby i zdjęcia.
     for item in OUT.iterdir():

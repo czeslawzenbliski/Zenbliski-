@@ -1500,6 +1500,7 @@
             {
               "slug": "nikon-f-ftn",
               "title": "Nikon F Photomic FTn",
+              "lead": "Nippon Kogaku, Japonia, od 1968 (wizjer Photomic FTn)",
               "keywords": [
                 "Photomic",
                 "FTn",
@@ -1514,11 +1515,13 @@
             },
             {
               "slug": "nikon-f2a",
-              "title": "Nikon F2A"
+              "title": "Nikon F2A",
+              "lead": "Nippon Kogaku, Japonia, 1977–1980"
             },
             {
               "slug": "nikon-f3",
               "title": "Nikon F3",
+              "lead": "Nippon Kogaku, Japonia, 1980–2001",
               "keywords": [
                 "F3HP",
                 "DE-3",
@@ -1614,6 +1617,7 @@
             {
               "slug": "nikon-fe",
               "title": "Nikon FE",
+              "lead": "Nippon Kogaku, Japonia, 1978–1983",
               "keywords": [
                 "Nikkor 50 mm 1:1,4"
               ],
@@ -1641,6 +1645,7 @@
             {
               "slug": "nikon-fe2",
               "title": "Nikon FE2",
+              "lead": "Nippon Kogaku, Japonia, 1983–1987",
               "related": [
                 {
                   "title": "Zdjęcia wykonane tym aparatem",
@@ -1816,6 +1821,7 @@
             {
               "slug": "praktica-pm3",
               "title": "Praktica PM3",
+              "lead": "VEB Pentacon, Drezno, 1984–1986",
               "keywords": [
                 "PM 3",
                 "PM-3",
@@ -1853,6 +1859,7 @@
             {
               "slug": "ricoh-a-2",
               "title": "Ricoh A-2",
+              "lead": "Ricoh, Japonia, 1980",
               "keywords": [
                 "Ricoh A2",
                 "AD-1",
@@ -1957,6 +1964,7 @@
             {
               "slug": "voigtlander-vito-c",
               "title": "Voigtländer Vito C",
+              "lead": "Voigtländer, Brunszwik, od ok. 1960",
               "keywords": [
                 "Voigtlander",
                 "Vitolux 18",
@@ -1966,6 +1974,7 @@
             {
               "slug": "welta-welti",
               "title": "Welta – Welti",
+              "lead": "Welta, Freital, od 1935",
               "keywords": [
                 "Welti",
                 "Welta",
@@ -1987,6 +1996,7 @@
             {
               "slug": "welti-i",
               "title": "Welta – Welti I",
+              "lead": "VEB Welta-Kamerawerk, Freital, lata 50.",
               "keywords": [
                 "Welti",
                 "Welti 1",
@@ -2003,6 +2013,7 @@
             {
               "slug": "yashica-electro-35-gsn",
               "title": "Yashica Electro 35 GSN",
+              "lead": "Yashica, Japonia, 1973–1977",
               "related": [
                 {
                   "title": "Zdjęcia wykonane tym aparatem",
@@ -2227,6 +2238,22 @@
               ]
             }
           ]
+        },
+        {
+          "slug": "os-czasu",
+          "title": "Oś czasu",
+          "lead": "Aparaty z kolekcji według roku wprowadzenia na rynek, a obok reklamy i prospekty z tych samych lat.",
+          "kind": "timeline",
+          "cover_only": true,
+          "timeline": {
+            "cameras": [
+              "kolekcja/aparaty",
+              "cyfrowe/aparaty-cyfrowe"
+            ],
+            "ads": [
+              "materialy-reklamowe"
+            ]
+          }
         }
       ]
     },
@@ -4527,6 +4554,7 @@
             {
               "slug": "casio-exilim-ex-s1",
               "title": "Casio Exilim EX-S1",
+              "lead": "Casio, Japonia, 2002",
               "keywords": [
                 "Casio",
                 "Exilim",

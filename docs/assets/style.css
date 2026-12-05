@@ -821,3 +821,80 @@ a:hover { color: var(--papier); }
 .shelf--related { margin-top: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
 .shelf--related .frame__title { font-size: 1rem; }
 @media (max-width: 34rem) { .shelf--related { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.9rem; } .shelf--related .frame__title { font-size: 0.9rem; } }
+
+/* ---------------------------------------------------------------- oś czasu
+   Kolekcja → Oś czasu (build.py: timeline_block). Linia z kropkami przy dekadach
+   to część układu (oś), nie ozdobnik. */
+.page__timeline {
+  margin: 0.6rem 0 0;
+  font-size: 0.95rem;
+}
+.page__timeline a { color: var(--mosiadz); }
+.tl__jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  margin: 1.2rem 0 2.2rem;
+  font: 400 1.05rem/1.4 var(--serif);
+}
+.tl__jump a { color: var(--mosiadz); text-decoration: none; border-bottom: 1px solid transparent; }
+.tl__jump a:hover, .tl__jump a:focus-visible { border-color: currentColor; }
+.tl {
+  border-left: 1px solid var(--linia);
+  margin-left: 0.4rem;
+  padding-left: 1.6rem;
+}
+.tl__decade { padding-bottom: 2.4rem; scroll-margin-top: 1.5rem; }
+.tl__label {
+  position: relative;
+  font: 400 2.4rem/1 var(--serif);
+  margin: 0 0 1rem;
+  color: var(--mosiadz);
+}
+.tl__label::before {
+  content: "";
+  position: absolute;
+  left: -2.02rem;
+  top: 0.45em;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--mosiadz);
+  box-shadow: 0 0 0 4px var(--lakier);
+}
+.tl__sub {
+  font: 400 0.75rem/1.4 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--szary);
+  margin: 1.4rem 0 0.7rem;
+}
+.tl__row { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1.1rem; }
+.tl__row > * { min-width: 0; }
+.tl__row .frame__title { font-size: 0.95rem; overflow-wrap: anywhere; }
+.tl__row--ads { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 0.8rem; }
+.tl__row--ads .frame__title { font-size: 0.8rem; }
+.tl__row--ads .frame__meta { display: none; }
+.tl__item::before {
+  content: attr(data-year);
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--mosiadz);
+  margin-bottom: 0.35rem;
+}
+.tl__more summary {
+  cursor: pointer;
+  color: var(--mosiadz);
+  font-size: 0.9rem;
+  margin: 0.9rem 0;
+  list-style: none;
+}
+.tl__more summary::-webkit-details-marker { display: none; }
+@media (max-width: 600px) {
+  .tl { padding-left: 1.1rem; }
+  .tl__label { font-size: 2rem; }
+  .tl__label::before { left: -1.52rem; }
+  .tl__row { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+  .tl__row--ads { grid-template-columns: repeat(3, 1fr); }
+}
