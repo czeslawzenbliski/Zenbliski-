@@ -2819,6 +2819,50 @@
                 "poradnik",
                 "światłomierz"
               ]
+            },
+            {
+              "slug": "neuman-almanach-techniki-i-przemyslu-fotograficznego-1934",
+              "title": "Almanach techniki i przemysłu fotograficznego 1934",
+              "plate": [
+                [
+                  "Autor",
+                  "Jan Alojzy Neuman"
+                ],
+                [
+                  "Wydawnictwo",
+                  "nakładem autora, Warszawa (druk „Kolumna”)"
+                ],
+                [
+                  "Rok",
+                  "1934"
+                ],
+                [
+                  "Objętość",
+                  "178 stron"
+                ],
+                [
+                  "Język",
+                  "polski"
+                ]
+              ],
+              "unit": "strona",
+              "keywords": [
+                "Neuman",
+                "Jan A. Neuman",
+                "almanach",
+                "Fotoklub Polski",
+                "Lwowskie Towarzystwo Fotograficzne",
+                "Alfa Bydgoszcz",
+                "Hauff",
+                "Ihagee",
+                "Exakta",
+                "Leica",
+                "Leitz",
+                "Peggy",
+                "Krauss",
+                "przedwojenne",
+                "1934"
+              ]
             }
           ]
         },

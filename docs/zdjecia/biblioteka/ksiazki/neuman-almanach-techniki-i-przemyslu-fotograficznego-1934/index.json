@@ -1,0 +1,92 @@
+[
+ {
+  "file": "01.avif",
+  "mini": "01.webp",
+  "w": 1624,
+  "h": 2273,
+  "mw": 643,
+  "mh": 900,
+  "caption": "Okładka"
+ },
+ {
+  "file": "02.avif",
+  "mini": "02.webp",
+  "w": 1440,
+  "h": 2400,
+  "mw": 540,
+  "mh": 900,
+  "caption": "Strona tytułowa"
+ },
+ {
+  "file": "03.avif",
+  "mini": "03.webp",
+  "w": 1624,
+  "h": 2275,
+  "mw": 642,
+  "mh": 900,
+  "caption": "Od autora"
+ },
+ {
+  "file": "04.avif",
+  "mini": "04.webp",
+  "w": 1596,
+  "h": 2313,
+  "mw": 621,
+  "mh": 900,
+  "caption": "Od autora (dokończenie), Warszawa, w maju 1934 r."
+ },
+ {
+  "file": "05.avif",
+  "mini": "05.webp",
+  "w": 1596,
+  "h": 2300,
+  "mw": 625,
+  "mh": 900,
+  "caption": "s. 90: fabryka Alfa, Bydgoszcz – płyty"
+ },
+ {
+  "file": "06.avif",
+  "mini": "06.webp",
+  "w": 1568,
+  "h": 2331,
+  "mw": 605,
+  "mh": 900,
+  "caption": "s. 91: Alfa – płyty, papiery i błony"
+ },
+ {
+  "file": "07.avif",
+  "mini": "07.webp",
+  "w": 1624,
+  "h": 2274,
+  "mw": 643,
+  "mh": 900,
+  "caption": "s. 117: Hauff i Ihagee (Exakta)"
+ },
+ {
+  "file": "08.avif",
+  "mini": "08.webp",
+  "w": 1568,
+  "h": 2327,
+  "mw": 606,
+  "mh": 900,
+  "caption": "s. 126: Peggy II i Leitz (Leica Standard)"
+ },
+ {
+  "file": "09.avif",
+  "mini": "09.webp",
+  "w": 1624,
+  "h": 2296,
+  "mw": 637,
+  "mh": 900,
+  "caption": "s. 127: Leica Standard i Leica model 2"
+ },
+ {
+  "file": "10.avif",
+  "mini": "10.webp",
+  "w": 1618,
+  "h": 2296,
+  "mw": 634,
+  "mh": 900,
+  "caption": "s. 130: Leica w nauce – mikrofotografia i stereoskopia"
+ }
+]
