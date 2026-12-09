@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import json
 import subprocess
+import time
 import re
 import shutil
 from html import escape, unescape
@@ -519,6 +520,20 @@ def recent_dated(sections: list[Node], limit: int) -> list[tuple[Node, int]]:
     except (OSError, subprocess.CalledProcessError):
         return []
     seen, order, ts = set(), [], 0
+    # Galerie jeszcze niezacommitowane (budowanie tuż przed commitem) – jako najnowsze.
+    try:
+        st = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all", "--", "docs/zdjecia"],
+                            cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        st = ""
+    now = int(time.time())
+    for line in st.splitlines():
+        code, f = line[:2], line[3:].strip()
+        if ("?" in code or "A" in code) and f.startswith("docs/zdjecia/") and f.endswith("/index.json"):
+            path = f[len("docs/zdjecia/"):-len("/index.json")]
+            if path not in seen:
+                seen.add(path)
+                order.append((path, now))
     for line in out.splitlines():
         if line.startswith("@"):
             ts = int(line[1:])
